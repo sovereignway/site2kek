@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="c9bd0de1-53ae-4ee6-bd0f-f24d1068402f"></script>
+  <link rel="icon" href="icon_light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="icon_dark.png" media="(prefers-color-scheme: dark)">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sovereign Way Publishing – FAQ</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+      --primary-color: #1a1a2e;
+      --secondary-color: #16213e;
+      --accent-color: #0f3460;
+      --text-primary: #2c2c54;
+      --text-secondary: #6c7293;
+      --background: #fafbfc;
+      --surface: #ffffff;
+      --border: #e8ecef;
+      --success: #10b981;
+      --shadow-light: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.12);
+      --border-radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .main-header {
+      text-align: center;
+      padding: 60px 20px 40px;
+    }
+
+    .main-header h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .main-header .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto 60px;
+      background: var(--surface);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-medium);
+      padding: 48px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 24px;
+    }
+
+    .faq-item {
+      background: linear-gradient(145deg, #fafbfc, #f8fafc);
+      border-radius: var(--border-radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .faq-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .faq-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-medium);
+      border-color: var(--accent-color);
+    }
+
+    .faq-item:hover::before {
+      opacity: 1;
+    }
+
+    .faq-item.active {
+      border-color: var(--accent-color);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .faq-item.active::before {
+      opacity: 1;
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      font-weight: 600;
+      color: var(--primary-color);
+      font-size: 1.05rem;
+      line-height: 1.5;
+      margin-bottom: 0;
+      gap: 16px;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                  padding-top 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 600px;
+      padding-top: 20px;
+    }
+
+    .faq-answer a {
+      color: var(--accent-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .faq-answer a:hover {
+      color: var(--primary-color);
+      text-decoration: underline;
+    }
+
+    .arrow {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: var(--transition);
+      font-weight: bold;
+    }
+
+    .faq-item.active .arrow {
+      transform: rotate(180deg);
+      background: var(--primary-color);
+    }
+
+    .back-button {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .back-button a {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: var(--shadow-light);
+      font-family: inherit;
+    }
+
+    .back-button a:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .back-button a::before {
+      content: '←';
+      font-size: 18px;
+    }
+
+    .stats-bar {
+      background: linear-gradient(90deg, var(--success), #059669);
+      color: white;
+      padding: 16px;
+      border-radius: var(--border-radius);
+      margin-bottom: 32px;
+      text-align: center;
+      font-weight: 600;
+      box-shadow: var(--shadow-light);
+    }
+
+    .stats-bar i {
+      margin-right: 8px;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 1200px) {
+      .faq-grid {
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 32px 24px;
+        margin: 20px auto 40px;
+      }
+      
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .faq-item {
+        padding: 24px 20px;
+      }
+      
+      .faq-question {
+        font-size: 1rem;
+        gap: 12px;
+      }
+
+      .main-header {
+        padding: 40px 20px 30px;
+      }
+
+      .arrow {
+        width: 20px;
+        height: 20px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 24px 16px;
+      }
+
+      .faq-item {
+        padding: 20px 16px;
+      }
+
+      .back-button a {
+        padding: 14px 24px;
+        font-size: 14px;
+      }
+    }
+
+    /* Smooth scroll enhancement */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Focus states for accessibility */
+    .faq-item:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+
+    .back-button a:focus-visible {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+
+    /* Loading animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .faq-item {
+      animation: fadeInUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .faq-item:nth-child(1) { animation-delay: 0.1s; }
+    .faq-item:nth-child(2) { animation-delay: 0.2s; }
+    .faq-item:nth-child(3) { animation-delay: 0.3s; }
+    .faq-item:nth-child(4) { animation-delay: 0.4s; }
+    .faq-item:nth-child(5) { animation-delay: 0.5s; }
+    .faq-item:nth-child(6) { animation-delay: 0.6s; }
+    .faq-item:nth-child(7) { animation-delay: 0.7s; }
+    .faq-item:nth-child(8) { animation-delay: 0.8s; }
+    .faq-item:nth-child(9) { animation-delay: 0.9s; }
+  </style>
+</head>
+<body>
+  <div class="main-header">
+    <h1>Sovereign Way Publishing</h1>
+    <p class="subtitle">Najczęściej zadawane pytania</p>
+  </div>
+  
+  <div class="container">
+    <div class="stats-bar">
+      <i class="fas fa-info-circle"></i>
+      Znajdź odpowiedzi na najważniejsze pytania dotyczące naszych usług
+    </div>
+
+    <div class="faq-grid">
+      <!-- Wiersz 1 -->
+      <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="faq-question">
+          <span>Jak długo trwa proces tworzenia książki?</span>
+          <span class="arrow">↓</span>
+        </div>
+        <div class="faq-answer">
+          Czas realizacji zależy od zakresu pracy. Standardowa biografia zajmuje 4-8 tygodni od zebrania wszystkich materiałów. Proces obejmuje nagranie historii, napisanie tekstu, korektę oraz finalne formatowanie.
+        </div>
+      </div>
+      
+      <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="faq-question">
+          <span>Czy można wprowadzać zmiany w trakcie procesu?</span>
+          <span class="arrow">↓</span>
+        </div>
+        <div class="faq-answer">
+          Oczywiście! W cenie zawarte są 2 rundy poprawek – po stworzeniu wersji roboczej oraz przed finalizacją projektu. Zapewniamy, że końcowy rezultat będzie w pełni odpowiadał Twoim oczekiwaniom.
+        </div>
+      </div>
+      
+      <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="faq-question">
+          <span>Jak wygląda proces standardowej* współpracy?</span>
+          <span class="arrow">↓</span>
+        </div>
+        <div class="faq-answer">
+          1. <a href="/">Wypełnienie formularza kontaktowego</a><br>
+          2. Konsultacja wstępna i omówienie szczegółów<br>
+          3. Podpisanie umowy i wpłata zaliczki<br>
+          4. Nagranie historii życia w komfortowych warunkach<br>
+          5. Tworzenie wersji roboczej biografii<br>
+          6. Recenzja i wprowadzenie pierwszych poprawek<br>
+          7. Finalizacja projektu z ostatnimi uwagami<br>
+          8. Podpisanie protokołu odbioru<br>
+          9. Wydanie gotowej książki i rozliczenie końcowe<br><br>
+          <em>* – proces współpracy może się różnić w zależności od indywidualnych preferencji klienta, które omawiamy podczas konsultacji wstępnej</em>
+        </div>
+      </div>
+
+      <!-- Wiersz 2 -->
+      <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="faq-question">
+          <span>Czy mogę wydrukować tylko kilka egzemplarzy?</span>
+          <span class="arrow">↓</span>
+        </div>
+        <div class="faq-answer">
+          Tak, możesz zamówić dokładnie tyle kopii, ile potrzebujesz – od jednego egzemplarza wzwyż. Oferujemy również opcję otrzymania pliku gotowego do druku, dzięki czemu możesz samodzielnie zarządzać drukiem w przyszłości.
+        </div>
+      </div>
+      
+      <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="faq-question">
+          <span>Jakie formaty książek oferujecie?</span>
+          <span class="arrow">↓</span>
+        </div>
+        <div class="faq-answer">
+          Standardowy format ma wymiary 6 x 9 cali (około 15 x 22 cm), dostępny zarówno w miękkiej jak i twardej oprawie. Możemy również przygotować wyłącznie wersję elektroniczną w wysokiej jakości formacie PDF, idealną do cyfrowego archiwizowania.
+        </div>
+      </div>
+      
+      <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="faq-question">
+          <span>Czy zajmujecie się dystrybucją książek?</span>
+          <span class="arrow">↓</span>
+        </div>
+        <div class="faq-answer">
+          Dostawę realizujemy za pośrednictwem Amazon, co gwarantuje profesjonalną jakość druku i szybką realizację. Po złożeniu zamówienia wydrukowane książki mogą dotrzeć nawet w ciągu 2 dni roboczych na terenie całej Polski.
+        </div>
+      </div>
+      
+      <!-- Wiersz 3 -->
+      <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="faq-question">
+          <span>Jakie materiały są potrzebne do stworzenia biografii?</span>
+          <span class="arrow">↓</span>
+        </div>
+        <div class="faq-answer">
+          Głównym źródłem są nagrania rozmów, które przeprowadzamy wspólnie w przyjaznej atmosferze. Dodatkowo przydatne są zdjęcia, dokumenty, pamiątki i wszystkie materiały, które pomogą opowiedzieć Twoją historię w pełni i z detalami.
+        </div>
+      </div>
+      
+      <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="faq-question">
+          <span>Czy mogę zachować anonimowość?</span>
+          <span class="arrow">↓</span>
+        </div>
+        <div class="faq-answer">
+          Tak, oferujemy pełną elastyczność w tej kwestii. Możesz wydać książkę pod pseudonimem, zachować częściową lub pełną anonimowość. Wszystkie szczegóły dotyczące prywatności omawiamy indywidualnie i respektujemy Twoje preferencje.
+        </div>
+      </div>
+      
+      <div class="faq-item" tabindex="0" role="button" aria-expanded="false">
+        <div class="faq-question">
+          <span>Jak wyceniacie swoje usługi?</span>
+          <span class="arrow">↓</span>
+        </div>
+        <div class="faq-answer">
+          Cena zależy od kilku czynników: zakresu pracy (pisanie od podstaw vs. redakcja istniejącego tekstu), przewidywanej liczby stron, złożoności projektu okładki, nakładu oraz ewentualnych zniżek. Podstawowa biografia profesjonalnie wykonana zaczyna się od 2500 zł. Dokładną wycenę przedstawiamy po konsultacji.
+        </div>
+      </div>
+    </div>
+    
+    <div class="back-button">
+      <a href="/">Powrót do strony głównej</a>
+    </div>
+  </div>
+
+  <script>
+    // Obsługa rozwijania FAQ z ulepszoną funkcjonalnością
+    function initFAQ() {
+      const faqItems = document.querySelectorAll('.faq-item');
+      
+      faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        
+        // Obsługa kliknięcia
+        question.addEventListener('click', () => toggleFAQ(item));
+        
+        // Obsługa klawiatury (Enter/Space)
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFAQ(item);
+          }
+        });
+      });
+    }
+
+    function toggleFAQ(item) {
+      const isActive = item.classList.contains('active');
+      
+      // Zamknij wszystkie inne FAQ (opcjonalne - usuń jeśli chcesz wielokrotne otwieranie)
+      // document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+      //   if (activeItem !== item) {
+      //     activeItem.classList.remove('active');
+      //     activeItem.setAttribute('aria-expanded', 'false');
+      //   }
+      // });
+      
+      // Przełącz aktualny item
+      item.classList.toggle('active');
+      item.setAttribute('aria-expanded', !isActive);
+      
+      // Scroll do elementu jeśli się otwiera
+      if (!isActive) {
+        setTimeout(() => {
+          item.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest'
+          });
+        }, 200);
+      }
+    }
+
+    // Inicjalizacja po załadowaniu strony
+    document.addEventListener('DOMContentLoaded', initFAQ);
+
+    // Smooth scroll enhancement dla linków wewnętrznych
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

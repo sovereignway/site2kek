@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="icon_light.png" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="icon_dark.png" media="(prefers-color-scheme: dark)">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sovereign Way Publishing – Formularz</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+      --primary-color: #1a1a2e;
+      --secondary-color: #16213e;
+      --accent-color: #0f3460;
+      --text-primary: #2c2c54;
+      --text-secondary: #6c7293;
+      --background: #fafbfc;
+      --surface: #ffffff;
+      --border: #e8ecef;
+      --shadow-light: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.12);
+      --border-radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      min-height: 100vh;
+    }
+
+    .main-header {
+      text-align: center;
+      padding: 60px 20px 20px;
+    }
+
+    .main-header h1 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .main-header .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      background: var(--surface);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-medium);
+      padding: 48px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+
+    .header {
+      max-width: 800px;
+      margin: 0 auto 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-light);
+      padding: 24px 32px;
+      border: 1px solid var(--border);
+    }
+
+    .logo {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav {
+      display: flex;
+      gap: 32px;
+      margin-left: 32px;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 15px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav a:hover {
+      color: var(--primary-color);
+      background: rgba(26, 26, 46, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--primary-color);
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 32px;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--primary-color);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      text-align: center;
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    h4 {
+      text-align: center;
+      margin: 8px auto;
+      font-weight: 500;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+    }
+
+    input[type="text"], 
+    input[type="email"], 
+    textarea, 
+    select {
+      width: 100%;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text-primary);
+      transition: var(--transition);
+      box-sizing: border-box;
+    }
+
+    input[type="text"]:focus, 
+    input[type="email"]:focus, 
+    textarea:focus, 
+    select:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 16px center;
+      background-repeat: no-repeat;
+      background-size: 16px;
+      padding-right: 48px;
+    }
+
+    button {
+      padding: 14px 28px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 15px;
+      font-family: inherit;
+      transition: var(--transition);
+      box-shadow: var(--shadow-light);
+    }
+
+    button:hover {
+      background: var(--secondary-color);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button:disabled {
+      background: var(--text-secondary);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .buttons {
+      text-align: right;
+      margin-top: 32px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+
+    .section p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .section p strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      align-items: center;
+    }
+    
+    .about-text {
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    .about-text p:first-child {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--primary-color);
+      border-left: 4px solid var(--accent-color);
+      padding-left: 24px;
+      margin-bottom: 32px;
+    }
+    
+    .about-image {
+      flex: 1;
+      min-width: 320px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .about-image img {
+      max-width: 100%;
+      height: auto;
+      max-height: 440px;
+      border-radius: var(--border-radius);
+      object-fit: contain;
+      box-shadow: var(--shadow-medium);
+    }
+
+    .cta-button {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .cta-button a {
+      display: block;
+      width: 100%;
+      padding: 20px 0;
+      background: var(--accent-color);
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: var(--border-radius);
+      font-weight: 600;
+      font-size: 16px;
+      transition: var(--transition);
+      box-shadow: var(--shadow-light);
+    }
+
+    .cta-button a:hover {
+      background: var(--primary-color);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .reviews-section {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .reviews-title {
+      text-align: center;
+      margin-bottom: 48px;
+      color: var(--primary-color);
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 32px;
+    }
+
+    .review-card {
+      background: var(--surface);
+      padding: 32px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-light);
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .review-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-medium);
+    }
+
+    .review-stars {
+      color: #fbbf24;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .review-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      border: 3px solid var(--border);
+      box-shadow: var(--shadow-light);
+    }
+
+    .review-name {
+      font-weight: 600;
+      color: var(--primary-color);
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+    }
+
+    .review-location {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .review-text {
+      line-height: 1.7;
+      color: var(--text-primary);
+      font-style: italic;
+    }
+
+    .placeholder-review {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 200px;
+      color: var(--text-secondary);
+    }
+
+    .books-section {
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .books-title {
+      text-align: center;
+      margin-bottom: 48px;
+      color: var(--primary-color);
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+
+    .carousel-container {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      border-radius: var(--border-radius);
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+      color: var(--primary-color);
+      cursor: pointer;
+      z-index: 10;
+      background: var(--surface);
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      box-shadow: var(--shadow-light);
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .carousel-arrow:hover {
+      background: var(--primary-color);
+      color: white;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .carousel-arrow.left {
+      left: 16px;
+    }
+
+    .carousel-arrow.right {
+      right: 16px;
+    }
+
+    #book-carousel {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .book-item {
+      flex: 0 0 auto;
+      width: 180px;
+      text-align: center;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      margin: 0 20px;
+    }
+
+    .book-item img {
+      height: 260px;
+      border-radius: 8px;
+      box-shadow: var(--shadow-medium);
+      border: 2px solid var(--surface);
+      object-fit: cover;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .book-item:hover img {
+      transform: scale(1.05);
+      box-shadow: 0 12px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .book-item p {
+      margin-top: 16px;
+      color: var(--primary-color);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .contact-section {
+      background: var(--surface);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-light);
+      border: 1px solid var(--border);
+      max-width: 800px;
+      margin: 60px auto;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .contact-section h4 {
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .contact-section a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .contact-section a:hover {
+      color: var(--primary-color);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .messenger-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 999;
+      background: #0084FF;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-medium);
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .messenger-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(0, 132, 255, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 32px 24px;
+        margin: 20px auto;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 24px;
+      }
+
+      .nav {
+        margin-left: 0;
+        gap: 20px;
+      }
+      
+      .about-container {
+        flex-direction: column;
+        gap: 32px;
+      }
+      
+      .about-text, .about-image {
+        min-width: 100%;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .main-header {
+        padding: 40px 20px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 24px 20px;
+      }
+
+      .carousel-arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      .book-item {
+        width: 140px;
+        margin: 0 10px;
+      }
+
+      .book-item img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-header">
+    <h1>Sovereign Way Publishing</h1>
+    <p class="subtitle">Przedłużamy życie o pokolenia</p>
+  </div>
+  
+  <div class="container">
+    <form id="contactForm">
+      <input type="hidden" name="selected_path" id="selected_path">
+      <p style="display:none">
+        <label>Nie wypełniaj tego pola: <input name="bot-field"></label>
+      </p>
+      
+      <!-- Sekcja 1/6 -->
+      <div id="section1" class="section active">
+        <h2>Umów się na stworzenie książki</h2>
+        
+        <label>Adres email</label>
+        <input type="email" name="email" required placeholder="twoj@email.com" />
+        
+        <label>Imię i nazwisko</label>
+        <input type="text" name="fullname" required placeholder="Jan Kowalski" />
+        
+        <label>Stan projektu</label>
+        <select name="stan_projektu" id="stan_projektu" required>
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="new">Nie mam gotowej książki – nie mam jeszcze nic / mam pomysł / mam okładkę</option>
+          <option value="manuscript">Mam gotowy manuskrypt, ale nie mam okładki</option>
+          <option value="almost">Mam prawie gotową książkę – mam okładkę, tytuł i manuskrypt do sformatowania</option>
+          <option value="ready">Mam książkę gotową do publikacji – mam gotową okładkę, tytuł i manuskrypt</option>
+          <option value="message">Przejdź od razu do wiadomości</option>
+        </select>
+      </div>
+
+      <!-- Sekcja 2/6 -->
+      <div id="new" class="section">
+        <h2>Co dalej?</h2>
+        <label><strong>Typ usługi</strong></label>
+        <p>Sposób, w jaki będzie napisana Twoja książka</p>
+        <p><strong>Biografia opowiadana</strong> – Chcę, aby moja biografia była napisana w formie swobodnej, jak opowieść mówiona moimi słowami (z zachowaniem stylu mówienia oraz powiedzonek).</p>
+        <p><strong>Biografia literacka</strong> – Chcę, aby moja biografia była napisana jak profesjonalna książka.</p>
+        <select name="typ_biografii">
+          <option value="" disabled selected>Wybierz typ</option>
+          <option value="Biografia opowiadana">Biografia opowiadana</option>
+          <option value="Biografia literacka">Biografia literacka</option>
+          <option value="Inna">Inna odpowiedź (uwzględnij w wiadomości na końcu)</option>
+        </select>
+
+        <label>Okładka książki</label>
+        <p>(Cena całkowitego projektu różni się w zależności od tego wyboru)</p>
+        <select name="okladka_ksiazki">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Mam gotową okładkę">Mam gotową okładkę</option>
+          <option value="Mam pomysł – chcę otrzymać 20+ projektów">Mam pomysł – chcę otrzymać 20+ projektów</option>
+          <option value="Mam pomysł – chcę tylko jeden projekt">Mam pomysł – chcę tylko jeden projekt</option>
+          <option value="Nie mam pomysłu – chcę otrzymać 20+ projektów">Nie mam pomysłu – chcę otrzymać 20+ projektów</option>
+          <option value="Nie mam pomysłu – chcę tylko jeden projekt">Nie mam pomysłu – chcę tylko jeden projekt</option>
+        </select>
+
+        <label>Typ oprawy książki</label>
+        <p>Wybór typu oprawy nie wpływa na cenę projektu, ale ma znaczenie przy zakupie fizycznych egzemplarzy (twarda oprawa jest droższa).</p>
+        <select name="typ_oprawy">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Miękka oprawa">Miękka oprawa</option>
+          <option value="Twarda oprawa">Twarda oprawa</option>
+        </select>
+        <label>Czy chcesz, aby w książce znalazły się ilustracje lub obrazy?</label>
+        <select name="ilustracje">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Tak">Tak</option>
+          <option value="Nie">Nie</option>
+        </select>
+      </div>
+
+      <!-- Sekcja 3/6 -->
+      <div id="message" class="section">
+        <h2>Prawie gotowe...</h2>
+        <label>Napisz wiadomość</label>
+        <p>Tutaj możesz wpisać dodatkowe uwagi, pytania lub szczegóły, które powinniśmy znać przed kontaktem z Tobą. Na przykład: wyjątkowe życzenia co do stylu książki, pomysły na tytuł lub wszystko, co uznasz za ważne. (Więcej pytań o proces współpracy prosimy kierować na maila sovereign.way@hotmail.com).</p>
+        <textarea name="wiadomosc" rows="6" placeholder="Twoja wiadomość..."></textarea>
+      </div>
+
+      <!-- Sekcja 4/6 -->
+      <div id="ready" class="section">
+        <h2>Co dalej?</h2>
+        <label>Typ oprawy książki</label>
+        <p>Wybór typu oprawy nie wpływa na cenę projektu, ale ma znaczenie przy zakupie fizycznych egzemplarzy (twarda oprawa jest droższa).</p>
+        <select name="typ_oprawy">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Miękka oprawa">Miękka oprawa</option>
+          <option value="Twarda oprawa">Twarda oprawa</option>
+        </select>
+
+        <label>Czy w Twojej książce są ilustracje lub obrazy?</label>
+        <select name="ilustracje">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Tak, w manuskrypcie są zdjęcia">Tak, w manuskrypcie są zdjęcia</option>
+          <option value="Nie, w manuskrypcie nie ma zdjęć">Nie, w manuskrypcie nie ma zdjęć</option>
+        </select>
+      </div>
+
+      <!-- Sekcja 5/6 -->
+      <div id="manuscript" class="section">
+        <h2>Mam gotowy manuskrypt, ale nie mam okładki...</h2>
+        <label>Okładka książki</label>
+        <p>(Cena całkowitego projektu różni się w zależności od tego wyboru)</p>
+        <select name="okladka_ksiazki">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Mam pomysł – chcę otrzymać 20+ projektów">Mam pomysł – chcę otrzymać 20+ projektów</option>
+          <option value="Mam pomysł – chcę tylko jeden projekt">Mam pomysł – chcę tylko jeden projekt</option>
+          <option value="Nie mam pomysłu – chcę otrzymać 20+ projektów">Nie mam pomysłu – chcę otrzymać 20+ projektów</option>
+          <option value="Nie mam pomysłu – chcę tylko jeden projekt">Nie mam pomysłu – chcę tylko jeden projekt</option>
+        </select>
+
+        <label>Typ oprawy książki</label>
+        <p>Wybór typu oprawy nie wpływa na cenę projektu, ale ma znaczenie przy zakupie fizycznych egzemplarzy (twarda oprawa jest droższa).</p>
+        <select name="typ_oprawy">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Miękka oprawa">Miękka oprawa</option>
+          <option value="Twarda oprawa">Twarda oprawa</option>
+        </select>
+
+        <label>Czy w manuskrypcie Twojej książki są obrazy?</label>
+        <select name="ilustracje">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Tak">Tak</option>
+          <option value="Nie">Nie</option>
+        </select>
+      </div>
+
+      <!-- Sekcja 6/6 -->
+      <div id="almost" class="section">
+        <h2>Mam prawie gotową książkę...</h2>
+        <p>W wiadomości na końcu możesz uwzględnić szczegóły formatowania tekstu w manuskrypcie.</p>
+        
+        <label>Typ oprawy książki</label>
+        <p>Wybór typu oprawy nie wpływa na cenę projektu, ale ma znaczenie przy zakupie fizycznych egzemplarzy (twarda oprawa jest droższa).</p>
+        <select name="typ_oprawy">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Miękka oprawa">Miękka oprawa</option>
+          <option value="Twarda oprawa">Twarda oprawa</option>
+        </select>
+
+        <label>Czy w manuskrypcie Twojej książki są obrazy?</label>
+        <select name="ilustracje">
+          <option value="" disabled selected>Wybierz opcję</option>
+          <option value="Tak">Tak</option>
+          <option value="Nie">Nie</option>
+        </select>
+      </div>
+
+      <div class="buttons">
+        <button type="button" id="prevBtn" onclick="prevSection()" style="display:none;">Wstecz</button>
+        <button type="button" id="nextBtn" onclick="nextSection()">Dalej</button>
+        <button type="submit" id="submitBtn" style="display:none;">Wyślij</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Blok "Na czym to polega" -->
+  <div class="container">
+    <h2>Przedłużymy Twoje życie o pokolenia</h2>
+    <div class="about-container">
+      <div class="about-text">
+        <p><em>"Nie wszystek umrę"</em> (łac. <em>non omnis moriar</em>) – Człowiek żyje, dopóki pamięć o nim trwa.</p>
+        <p>Twoje doświadczenia, wybory, wspomnienia i refleksje — to coś, czego nikt nie zdoła przekazać potomkom słownie. <a href="#biografie" id="biografia-link" style="color: var(--accent-color); text-decoration: underline; cursor: pointer;">Taka biografia</a> to wyjątkowy sposób, by opowiedzieć bliskim o swoim życiu.</p>
+        <p>Dla dzieci, wnuków, prawnuków. Żeby wiedzieli, kim byłeś, jak wyglądały Twoje czasy, co przeżyłeś i co było dla Ciebie ważne.</p>
+        <p>Wszystko inne może zniknąć w sekundę — cyfrowe zdjęcia, nagrania i profile w internecie. A biografia, w formie książki na półce, przetrwa wieki.</p>
+        <p><strong>To piękny prezent dla rodziny. I ogromna pamiątka, która zostanie na pokolenia.</strong></p>
+      </div>
+      <div class="about-image">
+        <img src="grdnt.png" alt="gradient photo">
+      </div>
+    </div>
+  </div>
+
+  <!-- Przycisk FAQ -->
+  <div class="cta-button">
+    <a href="/faq">FAQ – Najczęstsze pytania</a>
+  </div>
+
+  <!-- Sekcja recenzji -->
+  <div class="reviews-section">
+    <h2 class="reviews-title">Opinie naszych klientów</h2>
+    <div class="reviews-grid">
+      <!-- Recenzja 1 - prawdziwa -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <img src="mikolaj_kormakow_review.png" alt="mikolaj_kormakow_review" class="review-avatar">
+        <h3 class="review-name">Mikołaj Kormakow</h3>
+        <p class="review-location">Dolnośląskie, PL</p>
+        <p class="review-text">"Jestem ogromnie wdzięczny wydawnictwu Sovereign Way za ten zupełnie niespodziewany prezent. Tekst został napisany bardzo profesjonalnie – nie przesadzam stwierdzając, że stworzył go doświadczony publicysta. Tym bardziej zadziwia fakt, że tak niewiele informacji o mnie jest ogólnodostępnych. Żeby zebrać odpowiednie dane, a potem tak zwięźle i trafnie je przedstawić, naprawdę trzeba mieć talent. Uważam <a href="https://amzn.eu/d/fOspbwE" target="_blank" style="color: var(--accent-color); text-decoration: underline;">swoją biografię</a> za wyjątkowo udaną. Z całego serca polecam tę usługę każdemu, kto chciałby zostawić po sobie trwałą pamiątkę dla rodziny i bliskich – to naprawdę <strong>najlepszy prezent</strong>."</p>
+      </div>
+      
+      <!-- Recenzja 2 - placeholder -->
+      <div class="review-card placeholder-review">
+        <div class="review-stars" style="color: #d1d5db;">★★★★★</div>
+        <h3 style="color: var(--text-secondary);">Tu może być Twoja opinia...</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sekcja Biografie naszych klientów -->
+  <div id="biografie" class="books-section">
+    <h2 class="books-title">Biografie naszych klientów</h2>
+    
+    <div class="carousel-container">
+      <div id="arrow-left" class="carousel-arrow left">❮</div>
+      <div id="book-carousel"></div>
+      <div id="arrow-right" class="carousel-arrow right">❯</div>
+    </div>
+  </div>
+
+  <!-- Kontakt -->
+  <div class="contact-section">
+    <h4>
+      📧 sovereign.way@hotmail.com | 
+      <a href="https://www.facebook.com/sovereignwaypublishing" target="_blank">
+        <i class="fab fa-facebook" style="margin-right: 8px;"></i>Facebook
+      </a>
+    </h4>
+  </div>
+
+  <div class="footer">
+    <p>© 2025 Sovereign Way</p>
+  </div>
+
+  <a href="https://m.me/SovereignWayPublishing" target="_blank" class="messenger-btn">
+    <i class="fab fa-facebook-messenger" style="font-size: 24px; color: white;"></i>
+  </a>
+
+  <script>
+    // Konfiguracja Supabase
+    const SUPABASE_URL = 'https://thnjczxwtpbnuhxnurcr.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRobmpjenh3dHBibnVoeG51cmNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDc5MzI0NjEsImV4cCI6MjA2MzUwODQ2MX0.UIEydgLg7nOboK2tQW6dfFEsODArbojSkhokwo2fCvg';
+
+    // Zmienne do nawigacji
+    let historyStack = [];
+
+    // Funkcje nawigacji między sekcjami
+    function showSection(id) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) target.classList.add('active');
+
+      if (id !== 'section1') {
+        document.getElementById('selected_path').value = id;
+      }
+
+      document.getElementById('prevBtn').style.display = historyStack.length > 0 ? 'inline-block' : 'none';
+      document.getElementById('nextBtn').style.display = id === 'message' ? 'none' : 'inline-block';
+      document.getElementById('submitBtn').style.display = id === 'message' ? 'inline-block' : 'none';
+    }
+
+    function nextSection() {
+      const current = document.querySelector('.section.active');
+      const currentId = current.id;
+
+      if (currentId === 'section1') {
+        const selected = document.getElementById('stan_projektu').value;
+        if (selected) {
+          historyStack.push(currentId);
+          showSection(selected);
+        }
+      } else {
+        historyStack.push(currentId);
+        showSection('message');
+      }
+    }
+
+    function prevSection() {
+      if (historyStack.length > 0) {
+        const previousId = historyStack.pop();
+        showSection(previousId);
+      }
+    }
+
+    // Obsługa formularza
+    document.getElementById('contactForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = document.getElementById('submitBtn');
+      
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wysyłanie...';
+
+      try {
+        const formData = new FormData(form);
+        const data = {};
+        formData.forEach((value, key) => {
+          if (key !== 'bot-field' && key !== 'selected_path') {
+            data[key] = value;
+          }
+        });
+
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/form_submissions`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_KEY,
+            'Authorization': `Bearer ${SUPABASE_KEY}`
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (!response.ok) {
+          const error = await response.json();
+          throw new Error(error.message || 'Błąd serwera');
+        }
+
+        alert('Formularz wysłany! Dziękujemy!');
+        form.reset();
+        showSection('section1');
+        historyStack = [];
+
+      } catch (error) {
+        alert(`Wystąpił błąd: ${error.message || 'Spróbuj ponownie lub skontaktuj się z nami.'}`);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Wyślij';
+      }
+    });
+
+    // Dane książek - "Twoja książka" jako pierwsza
+    const booksData = [
+      { src: 'twoja_ksiazka.png', title: 'Twoja książka', link: '' },
+      { src: 'biografia_kormakowa_pl.png', title: 'Kormakow PL', link: 'https://amzn.eu/d/fOspbwE' },
+      { src: 'biografia_kormakowa_en.png', title: 'Kormakow EN', link: 'https://amzn.eu/d/cmzMz1w' }
+    ];
+
+    const carousel = document.getElementById('book-carousel');
+    const arrowLeft = document.getElementById('arrow-left');
+    const arrowRight = document.getElementById('arrow-right');
+    let currentIndex = 0;
+    const bookWidth = 220; // Szerokość książki + margines
+
+    // Inicjalizacja karuzeli
+    function initCarousel() {
+      booksData.forEach((book, index) => {
+        const bookElement = document.createElement('div');
+        bookElement.className = 'book-item';
+        
+        const img = document.createElement('img');
+        img.src = book.src;
+        img.alt = book.title;
+        
+        const title = document.createElement('p');
+        title.textContent = book.title;
+        
+        bookElement.appendChild(img);
+        bookElement.appendChild(title);
+        carousel.appendChild(bookElement);
+        
+        bookElement.addEventListener('click', () => handleBookClick(index));
+      });
+      
+      updateCarousel();
+      updateArrows();
+      centerSelectedBook();
+    }
+
+    // Aktualizacja wyglądu karuzeli
+    function updateCarousel() {
+      const books = document.querySelectorAll('.book-item');
+      books.forEach((book, index) => {
+        const distance = Math.abs(index - currentIndex);
+        const scale = 1 - (distance * 0.1);
+        book.style.transform = `scale(${scale})`;
+        book.style.zIndex = 10 - distance;
+        book.querySelector('p').style.opacity = index === currentIndex ? '1' : '0.6';
+      });
+    }
+
+    // Centrowanie wybranej książki
+    function centerSelectedBook() {
+      const containerWidth = carousel.parentElement.offsetWidth;
+      const targetPosition = (containerWidth / 2) - (currentIndex * bookWidth) - (bookWidth / 2);
+      carousel.style.transform = `translateX(${targetPosition}px)`;
+    }
+
+    // Obsługa kliknięcia książki
+    function handleBookClick(index) {
+      if (index === currentIndex) {
+        if (index === 0) {
+          window.scrollTo({top: 0, behavior: 'smooth'});
+        } else if (booksData[index].link) {
+          window.open(booksData[index].link, '_blank');
+        }
+      } else {
+        currentIndex = index;
+        updateCarousel();
+        updateArrows();
+        centerSelectedBook();
+      }
+    }
+
+    // Przewijanie karuzeli
+    function moveCarousel(direction) {
+      currentIndex = (currentIndex + direction + booksData.length) % booksData.length;
+      updateCarousel();
+      updateArrows();
+      centerSelectedBook();
+    }
+
+    // Aktualizacja strzałek
+    function updateArrows() {
+      arrowLeft.style.display = currentIndex === 0 ? 'none' : 'flex';
+      arrowRight.style.display = currentIndex === booksData.length - 1 ? 'none' : 'flex';
+    }
+
+    // Inicjalizacja
+    document.addEventListener('DOMContentLoaded', function() {
+      initCarousel();
+      
+      arrowLeft.addEventListener('click', () => moveCarousel(-1));
+      arrowRight.addEventListener('click', () => moveCarousel(1));
+      
+      // Obsługa dotykowa
+      let touchStartX = 0;
+      let touchEndX = 0;
+      
+      carousel.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      
+      carousel.addEventListener('touchend', e => {
+        touchEndX = e.changedTouches[0].clientX;
+        if (touchEndX < touchStartX - 50) moveCarousel(1);
+        if (touchEndX > touchStartX + 50) moveCarousel(-1);
+      }, { passive: true });
+      
+      // Obsługa kliknięcia w link "Taka biografia"
+      document.getElementById('biografia-link').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('biografie').scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+
+      // Responsive resize handler
+      window.addEventListener('resize', () => {
+        centerSelectedBook();
+      });
+    });
+  </script>
+</body>
+</html>
